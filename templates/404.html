@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}404 — Page Not Found{% endblock %}
+
+{% block content %}
+
+<section class="min-h-[60vh] flex flex-col items-center justify-center text-center py-16">
+
+  <div class="error-code mb-2">404</div>
+
+  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-400 text-xs font-semibold uppercase tracking-widest mb-4">
+    <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+    Page Not Found
+  </div>
+
+  <h1 class="text-3xl md:text-4xl font-extrabold mb-3">
+    This page went off the <span class="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">grid</span>
+  </h1>
+
+  <p class="text-[var(--text-muted)] max-w-md mb-8">
+    The page you're looking for doesn't exist — or maybe it moved.
+    Let's get you back to the dashboard.
+  </p>
+
+  <div class="flex flex-wrap items-center justify-center gap-3">
+    <a href="/"
+       class="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-500/20">
+      ← Back to Home
+    </a>
+    <a href="/transactions"
+       class="px-6 py-2.5 rounded-xl border border-[var(--border)] hover:border-purple-500/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-semibold text-sm transition-all">
+      Explore Transactions
+    </a>
+  </div>
+
+</section>
+
+{% endblock %}

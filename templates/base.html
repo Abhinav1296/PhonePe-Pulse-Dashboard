@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}PhonePe Pulse{% endblock %}</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Plotly -->
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <script>
+    // Tailwind dark mode config
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+</head>
+
+<body class="bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar sticky top-0 z-50 flex items-center justify-between px-6 py-3 border-b border-[var(--border)]">
+
+    <!-- Logo + Brand -->
+    <a href="/" class="flex items-center gap-3 no-underline">
+      <div class="logo-ring">
+        <img src="{{ url_for('static', filename='img/phonepe-logo.png') }}"
+             alt="PhonePe"
+             class="w-8 h-8 rounded-full object-cover"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 items-center justify-center text-white text-sm font-bold hidden">P</div>
+      </div>
+      <div class="flex flex-col leading-tight">
+        <span class="font-bold text-base text-[var(--text-primary)]">PhonePe Pulse</span>
+        <span class="text-xs text-[var(--text-muted)]">India Payments Dashboard</span>
+      </div>
+    </a>
+
+    <!-- Nav Links -->
+    <div class="nav-links hidden md:flex items-center gap-1">
+      <a href="/"             class="nav-link {% if request.endpoint == 'home'         %}active{% endif %}">Home</a>
+      <a href="/transactions" class="nav-link {% if request.endpoint == 'transactions' %}active{% endif %}">Transactions</a>
+      <a href="/users"        class="nav-link {% if request.endpoint == 'users'        %}active{% endif %}">Users</a>
+      <a href="/explorer"     class="nav-link {% if request.endpoint == 'explorer'     %}active{% endif %}">Explorer</a>
+      <a href="/about"        class="nav-link {% if request.endpoint == 'about'        %}active{% endif %}">About</a>
+    </div>
+
+    <!-- Right side: theme toggle + mobile menu -->
+    <div class="flex items-center gap-3">
+
+      <!-- Theme Toggle -->
+      <button id="theme-toggle"
+              class="theme-btn w-10 h-10 rounded-full flex items-center justify-center border border-[var(--border)] bg-[var(--bg-card)] hover:border-purple-500 transition-all"
+              title="Toggle theme"
+              aria-label="Toggle dark/light mode">
+        <span id="theme-icon" class="text-lg">🌙</span>
+      </button>
+
+      <!-- Mobile Hamburger -->
+      <button id="mobile-menu-btn"
+              class="md:hidden w-10 h-10 rounded-full flex items-center justify-center border border-[var(--border)] bg-[var(--bg-card)]">
+        <svg id="hamburger-icon" class="w-5 h-5 text-[var(--text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu"
+       class="hidden md:hidden border-b border-[var(--border)] bg-[var(--bg-card)] px-6 py-4 flex flex-col gap-2">
+    <a href="/"             class="nav-link-mobile {% if request.endpoint == 'home'         %}active{% endif %}">Home</a>
+    <a href="/transactions" class="nav-link-mobile {% if request.endpoint == 'transactions' %}active{% endif %}">Transactions</a>
+    <a href="/users"        class="nav-link-mobile {% if request.endpoint == 'users'        %}active{% endif %}">Users</a>
+    <a href="/explorer"     class="nav-link-mobile {% if request.endpoint == 'explorer'     %}active{% endif %}">Explorer</a>
+    <a href="/about"        class="nav-link-mobile {% if request.endpoint == 'about'        %}active{% endif %}">About</a>
+  </div>
+
+  <!-- ── PAGE CONTENT ── -->
+  <main class="flex-1 w-full max-w-[1400px] mx-auto px-4 md:px-8 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="border-t border-[var(--border)] bg-[var(--bg-card)] px-6 py-6 mt-auto">
+    <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-sm text-[var(--text-muted)]">
+        © 2025 PhonePe Pulse Dashboard &nbsp;·&nbsp; Built by
+        <a href="https://abhinav2312.vercel.app/" target="_blank" class="text-purple-400 hover:text-purple-300 font-medium">Abhinav</a>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="https://github.com/Abhinav1296" target="_blank" class="text-[var(--text-muted)] hover:text-purple-400 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/abhinav1296/" target="_blank" class="text-[var(--text-muted)] hover:text-purple-400 transition-colors">LinkedIn</a>
+        <a href="https://huggingface.co/spaces/Abhinav23124" target="_blank" class="text-[var(--text-muted)] hover:text-purple-400 transition-colors">HuggingFace</a>
+        <span class="text-[var(--text-muted)]">Data: PhonePe Pulse</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── MAIN JS ── -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

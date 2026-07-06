@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block title %}About — PhonePe Pulse{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════════════════════ -->
+<section class="relative text-center py-14 mb-12 overflow-hidden">
+  <div class="hero-glow"></div>
+  <div class="relative z-10 flex flex-col items-center">
+    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-purple-500 via-indigo-500 to-cyan-500 flex items-center justify-center text-white text-4xl font-black mb-5 shadow-lg shadow-purple-500/30">
+      A
+    </div>
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-400 text-xs font-semibold uppercase tracking-widest mb-4">
+      <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+      Open to Opportunities
+    </div>
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-3">
+      Hey, I'm <span class="bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">Abhinav</span>
+    </h1>
+    <p class="text-[var(--text-muted)] text-lg max-w-2xl">
+      Data-driven developer who builds end-to-end products —
+      from raw JSON to production dashboards deployed globally.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+      <a href="https://abhinav2312.vercel.app/" target="_blank"
+         class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-500/20">
+        Visit Portfolio →
+      </a>
+      <a href="mailto:abhi.pandu1296@gmail.com"
+         class="px-5 py-2.5 rounded-xl border border-[var(--border)] hover:border-purple-500/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-semibold text-sm transition-all">
+        Contact Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     ABOUT THE PROJECT
+══════════════════════════════════════════════════════════════════════════ -->
+<section class="mb-12">
+  <div class="section-title">About This Project</div>
+  <div class="card">
+    <p class="text-[var(--text-secondary)] leading-relaxed mb-4">
+      <span class="font-bold text-[var(--text-primary)]">PhonePe Pulse Dashboard</span> is a full-stack
+      data visualization platform exploring India's digital payments revolution — powered by real
+      transaction and user data from the official <a href="https://github.com/PhonePe/pulse" target="_blank" class="text-purple-400 hover:text-purple-300">PhonePe Pulse</a>
+      open dataset.
+    </p>
+    <p class="text-[var(--text-secondary)] leading-relaxed mb-4">
+      Every chart, KPI, and map on this site is driven by <span class="font-bold text-[var(--text-primary)]">116,403 rows</span>
+      of real data spanning <span class="font-bold text-[var(--text-primary)]">36 states/UTs</span>,
+      <span class="font-bold text-[var(--text-primary)]">843 districts</span>,
+      and <span class="font-bold text-[var(--text-primary)]">7 years of quarterly data (2018–2024)</span>.
+      No mock data. No shortcuts.
+    </p>
+    <p class="text-[var(--text-secondary)] leading-relaxed">
+      This started as a Streamlit prototype and was rebuilt from scratch as a proper Flask + AJAX + Plotly
+      web app — with a custom dark UI, interactive India choropleth map, live filtering without page reloads,
+      and Docker-based deployment on Hugging Face Spaces.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     DATASET STATS
+══════════════════════════════════════════════════════════════════════════ -->
+<section class="mb-12">
+  <div class="section-title">Dataset at a Glance</div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="kpi-card">
+      <span class="kpi-icon">📦</span>
+      <div class="kpi-label">Total Rows</div>
+      <div class="kpi-value" style="color: var(--purple);">116,403</div>
+      <div class="kpi-sub">Across 9 tables</div>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-icon">🗺️</span>
+      <div class="kpi-label">States / UTs</div>
+      <div class="kpi-value" style="color: var(--cyan);">36</div>
+      <div class="kpi-sub">Full India coverage</div>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-icon">🏙️</span>
+      <div class="kpi-label">Districts</div>
+      <div class="kpi-value" style="color: var(--green);">843</div>
+      <div class="kpi-sub">Granular geo data</div>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-icon">📅</span>
+      <div class="kpi-label">Time Range</div>
+      <div class="kpi-value" style="color: var(--amber);">2018–2024</div>
+      <div class="kpi-sub">Quarterly breakdown</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     TECH STACK
+══════════════════════════════════════════════════════════════════════════ -->
+<section class="mb-12">
+  <div class="section-title">Tech Stack</div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+    <div class="card group">
+      <div class="text-3xl mb-2">🐍</div>
+      <div class="font-bold text-[var(--text-primary)]">Flask</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">Python backend + REST API</div>
+    </div>
+
+    <div class="card group">
+      <div class="text-3xl mb-2">🗄️</div>
+      <div class="font-bold text-[var(--text-primary)]">SQLite</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">Embedded, portable database</div>
+    </div>
+
+    <div class="card group">
+      <div class="text-3xl mb-2">📊</div>
+      <div class="font-bold text-[var(--text-primary)]">Plotly.js</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">Interactive charts + India map</div>
+    </div>
+
+    <div class="card group">
+      <div class="text-3xl mb-2">🎨</div>
+      <div class="font-bold text-[var(--text-primary)]">Tailwind CSS</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">Utility-first styling</div>
+    </div>
+
+    <div class="card group">
+      <div class="text-3xl mb-2">⚡</div>
+      <div class="font-bold text-[var(--text-primary)]">Vanilla JS</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">No framework, no bloat</div>
+    </div>
+
+    <div class="card group">
+      <div class="text-3xl mb-2">🐳</div>
+      <div class="font-bold text-[var(--text-primary)]">Docker</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">Containerized deployment</div>
+    </div>
+
+    <div class="card group">
+      <div class="text-3xl mb-2">🤗</div>
+      <div class="font-bold text-[var(--text-primary)]">HF Spaces</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">Live production hosting</div>
+    </div>
+
+    <div class="card group">
+      <div class="text-3xl mb-2">📐</div>
+      <div class="font-bold text-[var(--text-primary)]">GeoJSON</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">India state boundaries</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     HOW IT WAS BUILT — TIMELINE
+══════════════════════════════════════════════════════════════════════════ -->
+<section class="mb-12">
+  <div class="section-title">How It Was Built</div>
+  <div class="card">
+    <div class="space-y-6">
+
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-purple-500/20 border border-purple-500 flex items-center justify-center text-purple-400 font-bold text-sm flex-shrink-0">1</div>
+        <div>
+          <div class="font-bold text-[var(--text-primary)]">Data Extraction</div>
+          <div class="text-sm text-[var(--text-muted)]">Parsed thousands of nested JSON files from the PhonePe Pulse repo into 9 normalized SQLite tables.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-500 flex items-center justify-center text-cyan-400 font-bold text-sm flex-shrink-0">2</div>
+        <div>
+          <div class="font-bold text-[var(--text-primary)]">Backend API</div>
+          <div class="text-sm text-[var(--text-muted)]">Designed a Flask REST API with 15+ endpoints, all returning clean JSON for the frontend to consume.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-green-500/20 border border-green-500 flex items-center justify-center text-green-400 font-bold text-sm flex-shrink-0">3</div>
+        <div>
+          <div class="font-bold text-[var(--text-primary)]">Custom Frontend</div>
+          <div class="text-sm text-[var(--text-muted)]">Built dark/light themeable UI from scratch with Tailwind + CSS variables. No component library, no boilerplate.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500 flex items-center justify-center text-amber-400 font-bold text-sm flex-shrink-0">4</div>
+        <div>
+          <div class="font-bold text-[var(--text-primary)]">Interactive Visualizations</div>
+          <div class="text-sm text-[var(--text-muted)]">Plotly.js for all charts, choropleth India map with state-to-GeoJSON mapping, custom hover cards.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-pink-500/20 border border-pink-500 flex items-center justify-center text-pink-400 font-bold text-sm flex-shrink-0">5</div>
+        <div>
+          <div class="font-bold text-[var(--text-primary)]">Live AJAX Filtering</div>
+          <div class="text-sm text-[var(--text-muted)]">Every filter change triggers async fetch — no page reloads, no state loss, no jank.</div>
+        </div>
+      </div>
+
+      <div class="flex gap-4">
+        <div class="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-500 flex items-center justify-center text-indigo-400 font-bold text-sm flex-shrink-0">6</div>
+        <div>
+          <div class="font-bold text-[var(--text-primary)]">Docker + HF Spaces Deploy</div>
+          <div class="text-sm text-[var(--text-muted)]">Dockerized the app and shipped it to Hugging Face Spaces — public, free, always online.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     LINKS / SOCIAL
+══════════════════════════════════════════════════════════════════════════ -->
+<section class="mb-12">
+  <div class="section-title">Find Me Online</div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+    <a href="https://github.com/Abhinav1296" target="_blank"
+       class="card flex flex-col items-center text-center hover:border-purple-500 group">
+      <div class="text-3xl mb-2">💻</div>
+      <div class="font-bold text-[var(--text-primary)] group-hover:text-purple-400 transition-colors">GitHub</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">@Abhinav1296</div>
+    </a>
+
+    <a href="https://www.linkedin.com/in/abhinav1296/" target="_blank"
+       class="card flex flex-col items-center text-center hover:border-purple-500 group">
+      <div class="text-3xl mb-2">💼</div>
+      <div class="font-bold text-[var(--text-primary)] group-hover:text-purple-400 transition-colors">LinkedIn</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">/abhinav1296</div>
+    </a>
+
+    <a href="https://huggingface.co/Abhinav23124" target="_blank"
+       class="card flex flex-col items-center text-center hover:border-purple-500 group">
+      <div class="text-3xl mb-2">🤗</div>
+      <div class="font-bold text-[var(--text-primary)] group-hover:text-purple-400 transition-colors">Hugging Face</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">@Abhinav23124</div>
+    </a>
+
+    <a href="https://abhinav2312.vercel.app/" target="_blank"
+       class="card flex flex-col items-center text-center hover:border-purple-500 group">
+      <div class="text-3xl mb-2">🌐</div>
+      <div class="font-bold text-[var(--text-primary)] group-hover:text-purple-400 transition-colors">Portfolio</div>
+      <div class="text-xs text-[var(--text-muted)] mt-1">abhinav2312.vercel.app</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     CTA
+══════════════════════════════════════════════════════════════════════════ -->
+<section class="mb-12">
+  <div class="card text-center py-10 bg-gradient-to-br from-purple-500/5 via-transparent to-cyan-500/5 border-purple-500/20">
+    <div class="text-3xl mb-2">👋</div>
+    <h2 class="text-2xl md:text-3xl font-extrabold mb-3">Let's Build Something Together</h2>
+    <p class="text-[var(--text-muted)] max-w-lg mx-auto mb-6">
+      I'm actively looking for opportunities as a Data Analyst, ML Engineer, or AI Engineer.
+      If you liked what you saw here, let's talk.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="mailto:abhi.pandu1296@gmail.com"
+         class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-500/20">
+        📧 abhi.pandu1296@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/abhinav1296/" target="_blank"
+         class="px-6 py-3 rounded-xl border border-[var(--border)] hover:border-purple-500/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-semibold text-sm transition-all">
+        Connect on LinkedIn →
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

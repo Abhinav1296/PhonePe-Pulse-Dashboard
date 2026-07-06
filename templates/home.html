@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}PhonePe Pulse — Home{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO ── -->
+<section class="relative text-center py-16 mb-12 overflow-hidden">
+  <div class="hero-glow"></div>
+  <div class="relative z-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-400 text-xs font-semibold uppercase tracking-widest mb-6">
+      <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+      Live Data · PhonePe Pulse
+    </div>
+    <h1 class="text-4xl md:text-6xl font-extrabold text-[var(--text-primary)] mb-4 leading-tight">
+      India's Digital<br/>
+      <span class="bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
+        Payments Pulse
+      </span>
+    </h1>
+    <p class="text-[var(--text-muted)] text-lg max-w-xl mx-auto mb-8">
+      Explore billions of transactions across every state and district.
+      Real PhonePe data. Real insights.
+    </p>
+    <div class="flex items-center justify-center gap-3 flex-wrap">
+      <a href="/transactions"
+         class="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-sm transition-all shadow-lg shadow-purple-500/20">
+        Explore Transactions →
+      </a>
+      <a href="/explorer"
+         class="px-6 py-2.5 rounded-xl border border-[var(--border)] hover:border-purple-500/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-semibold text-sm transition-all">
+        View Trends
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── KPI CARDS ── -->
+<section class="mb-12">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="kpi-grid">
+    <!-- Skeleton placeholders while loading -->
+    <div class="kpi-card"><div class="skeleton h-4 w-20 mb-3"></div><div class="skeleton h-8 w-32"></div></div>
+    <div class="kpi-card"><div class="skeleton h-4 w-20 mb-3"></div><div class="skeleton h-8 w-32"></div></div>
+    <div class="kpi-card"><div class="skeleton h-4 w-20 mb-3"></div><div class="skeleton h-8 w-32"></div></div>
+    <div class="kpi-card"><div class="skeleton h-4 w-20 mb-3"></div><div class="skeleton h-8 w-32"></div></div>
+  </div>
+</section>
+
+<!-- ── MAP FILTERS ── -->
+<section class="mb-6">
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>Year</label>
+      <select class="filter-select" id="map-year">
+        <option value="">All Years</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Quarter</label>
+      <select class="filter-select" id="map-quarter">
+        <option value="">All Quarters</option>
+        <option value="1">Q1 (Jan–Mar)</option>
+        <option value="2">Q2 (Apr–Jun)</option>
+        <option value="3">Q3 (Jul–Sep)</option>
+        <option value="4">Q4 (Oct–Dec)</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Metric</label>
+      <select class="filter-select" id="map-metric">
+        <option value="total_amount">Transaction Amount</option>
+        <option value="total_count">Transaction Count</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- ── INDIA MAP ── -->
+<section class="mb-12">
+  <div class="chart-card">
+    <div class="chart-title">India Transaction Heatmap — Click a state to drill down</div>
+    <div id="india-map" style="height: 580px; width: 100%;"></div>
+  </div>
+</section>
+
+<!-- ── BOTTOM GRID: Trend + Top States ── -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+
+  <div class="chart-card">
+    <div class="chart-title">Transaction Volume Over Time</div>
+    <div id="trend-chart" style="height: 300px;"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Top 10 States by Transaction Amount</div>
+    <div id="top-states-chart" style="height: 300px;"></div>
+  </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Explorer — PhonePe Pulse{% endblock %}
+
+{% block content %}
+
+<!-- ── PAGE HEADER ── -->
+<section class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <span class="badge badge-cyan">EXPLORER</span>
+    <span class="text-xs text-[var(--text-muted)]">Trends · Growth · Comparisons</span>
+  </div>
+  <h1 class="text-3xl md:text-4xl font-extrabold text-[var(--text-primary)]">Time & Trend Explorer</h1>
+  <p class="text-[var(--text-muted)] mt-2">See how India's digital payments have grown, and compare states head-to-head.</p>
+</section>
+
+<!-- ── FILTER BAR ── -->
+<section>
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>State</label>
+      <select class="filter-select" id="f-state">
+        <option value="">All India</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Transaction Type</label>
+      <select class="filter-select" id="f-txn-type">
+        <option value="">All Types</option>
+      </select>
+    </div>
+    <div class="ml-auto flex items-end">
+      <button id="reset-filters"
+              class="px-4 py-2 rounded-lg border border-[var(--border)] hover:border-purple-500/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-sm font-medium transition-all">
+        Reset
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── INSIGHTS STRIP ── -->
+<section class="mb-8">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="insights-grid">
+    <div class="kpi-card"><div class="skeleton h-4 w-32 mb-3"></div><div class="skeleton h-6 w-48"></div></div>
+    <div class="kpi-card"><div class="skeleton h-4 w-32 mb-3"></div><div class="skeleton h-6 w-48"></div></div>
+    <div class="kpi-card"><div class="skeleton h-4 w-32 mb-3"></div><div class="skeleton h-6 w-48"></div></div>
+  </div>
+</section>
+
+<!-- ── ROW 1: QUARTERLY TREND ── -->
+<section class="mb-6">
+  <div class="chart-card">
+    <div class="flex items-center justify-between mb-3">
+      <div class="chart-title mb-0">Quarterly Transaction Trend</div>
+      <div class="flex gap-1 text-xs">
+        <button data-metric="total_amount" class="metric-toggle px-3 py-1 rounded-md border border-[var(--border)] active-metric">Amount</button>
+        <button data-metric="total_count"  class="metric-toggle px-3 py-1 rounded-md border border-[var(--border)]">Count</button>
+      </div>
+    </div>
+    <div id="chart-trend" style="height: 380px;"></div>
+  </div>
+</section>
+
+<!-- ── ROW 2: HYBRID GROWTH (bars = added, line = cumulative) ── -->
+<section class="mb-6">
+  <div class="chart-card">
+    <div class="chart-title">Yearly Volume Added <span class="text-[var(--text-muted)] font-normal">+ Cumulative Total</span></div>
+    <div id="chart-yoy" style="height: 380px;"></div>
+  </div>
+</section>
+
+<!-- ── ROW 3: STATE COMPARISON ── -->
+<section class="mb-6">
+  <div class="chart-card">
+    <div class="flex items-center justify-between mb-3 flex-wrap gap-3">
+      <div class="chart-title mb-0">State vs State — Head to Head</div>
+      <div class="flex items-center gap-2">
+        <select class="filter-select" id="compare-a" style="min-width: 160px;"></select>
+        <span class="text-[var(--text-muted)] font-semibold">vs</span>
+        <select class="filter-select" id="compare-b" style="min-width: 160px;"></select>
+      </div>
+    </div>
+    <div id="chart-compare" style="height: 380px;"></div>
+  </div>
+</section>
+
+<!-- ── ROW 4: INSURANCE TREND ── -->
+<section class="mb-6">
+  <div class="chart-card">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="badge badge-amber">BONUS</span>
+      <div class="chart-title mb-0">Insurance Growth on PhonePe</div>
+    </div>
+    <div id="chart-insurance" style="height: 340px;"></div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<style>
+  .metric-toggle {
+    color: var(--text-muted);
+    background: transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .metric-toggle:hover {
+    color: var(--text-primary);
+    border-color: var(--purple);
+  }
+  .metric-toggle.active-metric {
+    color: white;
+    background: var(--purple);
+    border-color: var(--purple);
+  }
+</style>
+<script src="{{ url_for('static', filename='js/explorer.js') }}"></script>
+{% endblock %}

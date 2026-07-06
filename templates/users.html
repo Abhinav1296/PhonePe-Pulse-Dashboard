@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Users — PhonePe Pulse{% endblock %}
+
+{% block content %}
+
+<!-- ── PAGE HEADER ── -->
+<section class="mb-8">
+  <div class="flex items-center gap-3 mb-2">
+    <span class="badge badge-green">USERS</span>
+    <span class="text-xs text-[var(--text-muted)]">Device brands & engagement analytics</span>
+  </div>
+  <h1 class="text-3xl md:text-4xl font-extrabold text-[var(--text-primary)]">User Insights</h1>
+  <p class="text-[var(--text-muted)] mt-2">Explore user distribution by device brand, state, and district-level engagement.</p>
+</section>
+
+<!-- ── FILTER BAR ── -->
+<section>
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>State</label>
+      <select class="filter-select" id="f-state">
+        <option value="">All India</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Year</label>
+      <select class="filter-select" id="f-year">
+        <option value="">All Years</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Quarter</label>
+      <select class="filter-select" id="f-quarter">
+        <option value="">All Quarters</option>
+        <option value="1">Q1</option>
+        <option value="2">Q2</option>
+        <option value="3">Q3</option>
+        <option value="4">Q4</option>
+      </select>
+    </div>
+    <div class="ml-auto flex items-end">
+      <button id="reset-filters"
+              class="px-4 py-2 rounded-lg border border-[var(--border)] hover:border-purple-500/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-sm font-medium transition-all">
+        Reset
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── KPI STRIP ── -->
+<section class="mb-8">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="user-kpi-grid">
+    <div class="kpi-card"><div class="skeleton h-4 w-20 mb-3"></div><div class="skeleton h-8 w-32"></div></div>
+    <div class="kpi-card"><div class="skeleton h-4 w-20 mb-3"></div><div class="skeleton h-8 w-32"></div></div>
+    <div class="kpi-card"><div class="skeleton h-4 w-20 mb-3"></div><div class="skeleton h-8 w-32"></div></div>
+    <div class="kpi-card"><div class="skeleton h-4 w-20 mb-3"></div><div class="skeleton h-8 w-32"></div></div>
+  </div>
+</section>
+
+<!-- ── ROW 1: BRAND MARKET SHARE ── -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+  <div class="chart-card md:col-span-2">
+    <div class="chart-title">Device Brand Market Share</div>
+    <div id="chart-brand-donut" style="height: 400px;"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Top Brands (Ranked)</div>
+    <div id="brand-leaderboard" class="flex flex-col gap-2 mt-2"></div>
+  </div>
+</section>
+
+<!-- ── ROW 2: USERS BY STATE ── -->
+<section class="mb-6">
+  <div class="chart-card">
+    <div class="chart-title">Top 15 States by Registered Users</div>
+    <div id="chart-state-users" style="height: 380px;"></div>
+  </div>
+</section>
+
+<!-- ── ROW 3: DISTRICT — SIGN UPS vs ENGAGEMENT ── -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+  <div class="chart-card">
+    <div class="chart-title" id="dist-reg-title">Top 15 Districts by Registered Users</div>
+    <div id="chart-district-reg" style="height: 400px;"></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title" id="dist-open-title">Top 15 Districts by App Opens (Engagement)</div>
+    <div id="chart-district-opens" style="height: 400px;"></div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/users.js') }}"></script>
+{% endblock %}
