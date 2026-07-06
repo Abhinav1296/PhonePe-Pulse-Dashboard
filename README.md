@@ -7,7 +7,7 @@ sdk: docker
 app_port: 7860
 pinned: true
 license: mit
-short_description: India's digital payments visualized — Flask + Plotly + SQLite
+short_description: India's digital payments visualized with Flask & Plotly
 ---
 
 # PhonePe Pulse Dashboard
